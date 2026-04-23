@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | MRM GAMES STORE</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="container">
+        <div class="admin-header">
+            <h1 class="main-title" style="font-size: 1.8rem; text-align: left;">Admin Dashboard</h1>
+            <a href="index.html" class="btn">View Store</a>
+        </div>
+
+        <section class="upload-section">
+            <h2 style="margin-bottom: 20px; color: var(--primary-red);">Upload New Game</h2>
+            <form id="upload-form">
+                <div class="form-group">
+                    <label for="game-title">Game Title</label>
+                    <input type="text" id="game-title" placeholder="e.g. Cyberpunk 2077" required>
+                </div>
+                <div class="form-group">
+                    <label for="download-link">Download Link</label>
+                    <input type="url" id="download-link" placeholder="https://..." required>
+                </div>
+                <div class="form-group">
+                    <label>Game Images (Select multiple)</label>
+                    <div class="file-input-container" onclick="document.getElementById('image-upload').click()">
+                        <p id="file-status">Click to upload images (Local system only)</p>
+                        <input type="file" id="image-upload" multiple accept="image/*" style="display: none;">
+                    </div>
+                    <div id="image-previews" style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;"></div>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; padding: 15px;">Add Game to Store</button>
+            </form>
+        </section>
+
+        <h2 style="margin-bottom: 20px; border-bottom: 2px solid var(--primary-red); padding-bottom: 10px;">Manage Uploaded Games</h2>
+        <main id="admin-game-display" class="game-grid">
+            <!-- Admin games list -->
+        </main>
+    </div>
+
+    <div class="credits">
+        <p>Admin Mode | <span>MRM GAMES</span></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+    <script>
+        // Check authentication on load
+        if (localStorage.getItem('mrm_admin_auth') !== 'true') {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

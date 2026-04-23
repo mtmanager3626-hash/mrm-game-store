@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRM GAMES STORE | Premium PC Games</title>
+    <meta name="description" content="Discover and download premium PC games from MRM GAMES STORE. Built for gamers.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="container">
+        <header>
+            <div class="admin-btn-container">
+                <button id="open-login" class="btn">ADMIN</button>
+            </div>
+            <div class="title-container">
+                <h1 class="main-title" id="main-title">MRM GAMES STORE</h1>
+            </div>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="game-search" class="search-input" placeholder="Search Games...">
+                    <div id="search-suggestions" class="suggestions"></div>
+                </div>
+            </div>
+        </header>
+
+        <main id="game-display" class="game-grid">
+            <!-- Games will be injected here by JS -->
+            <div class="loading-status" style="grid-column: 1/-1; text-align: center; padding: 50px;">
+                <p>Loading your gaming library...</p>
+            </div>
+        </main>
+    </div>
+
+    <div class="credits">
+        <p>Created by: <span>RIFAZ, BASITH, UMAIR</span></p>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Admin Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Login</button>
+                <button type="button" id="close-login" class="btn" style="width: 100%; margin-top: 10px; border-color: #444; color: #888; box-shadow: none;">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
